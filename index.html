@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🛡️ Scam Checker Cyber</title>
+<style>
+body{font-family:Arial;background:#121212;color:#fff;margin:0;padding:0;}
+.container{max-width:600px;margin:40px auto;padding:20px;background:rgba(31,31,31,0.85);border-radius:10px;box-shadow:0 0 20px #ff2d55;}
+h1{text-align:center;font-size:2em;background:linear-gradient(90deg,#ff2d55,#ff61a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px;}
+input,textarea{width:100%;margin:10px 0;padding:12px;border-radius:8px;border:none;background:rgba(50,50,50,0.7);color:#fff;outline:none;}
+button{padding:12px;border:none;border-radius:8px;width:100%;background:#ff2d55;color:#fff;font-weight:bold;cursor:pointer;}
+ul{list-style:none;padding:0;}
+li{background:rgba(40,40,40,0.8);margin:8px 0;padding:12px;border-radius:10px;border-left:4px solid #ff2d55;opacity:0;transition:opacity 0.5s;}
+li.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🛡️ Scam Checker Cyber</h1>
+<form id="reportForm">
+<input type="text" id="name" placeholder="Nama / Nickname (opsional)">
+<input type="text" id="number" placeholder="Nomor WA / Username / Link" required>
+<textarea id="desc" placeholder="Deskripsi singkat (opsional)"></textarea>
+<button type="submit">Submit Laporan</button>
+</form>
+<h2>📃 Daftar Scammer</h2>
+<ul id="scammerList"></ul>
+</div>
+<script>
+const form=document.getElementById('reportForm');
+const list=document.getElementById('scammerList');
+let data=JSON.parse(localStorage.getItem('scammerData'))||[];
+
+function render(){
+    list.innerHTML='';
+    data.forEach(entry=>{
+        const li=document.createElement('li');
+        li.className='show';
+        li.innerHTML=`<strong>${entry.number}</strong>${entry.name?(' - '+entry.name):''}<br>${entry.desc||''}<br><small>${entry.date}</small>`;
+        list.appendChild(li);
+    });
+}
+
+form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('name').value;
+    const number=document.getElementById('number').value;
+    const desc=document.getElementById('desc').value;
+    const date=new Date().toLocaleString();
+    data.unshift({name,number,desc,date});
+    localStorage.setItem('scammerData',JSON.stringify(data));
+    form.reset();
+    render();
+});
+
+render();
+</script>
+</body>
+  </html>
